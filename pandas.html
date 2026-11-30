@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pandas made easy</title><link rel="stylesheet" href="style.css"></head><body data-d="pd" class="t10"><header><div><div class="tag">Excel for Python</div><h1>Pandas</h1></div></header><main>
+<h2>Introduction</h2><p>Pandas is a Python library for working with tables of data, just like an Excel sheet. A table is called a DataFrame and a single column is called a Series. Real data is messy, so we use Pandas to load it, clean it and understand it before giving it to an ML model.</p><div class="box"><b>Real-life example:</b> A school has a CSV file of student marks with a few blank cells. Pandas can read the file, fill the blanks and show the average marks for each city in a few lines.</div>
+<h2>How it works (step by step)</h2><ol><li>Import the library: import pandas as pd.</li><li>Load data: pd.read_csv("file.csv"), or build a DataFrame from a dictionary.</li><li>Look at it with head(), shape, info() and describe().</li><li>Select columns and filter rows, for example df[df["marks"] &gt; 60].</li><li>Clean it: fill or drop blank values with fillna() and dropna().</li><li>Group and summarise with groupby(), and turn words into 0/1 columns with get_dummies() because ML models need numbers.</li></ol><div class="box w"><b>Worked example</b>
+Students: Asha 60 (Pune), Ravi 72 (Delhi), Sara 55 (Pune), Imran 80 (Mumbai)
+Filter marks &gt; 60 → Ravi and Imran
+Average marks by city: Pune = (60 + 55) ÷ 2 = 57.5, Delhi = 72, Mumbai = 80
+Blank mark in 60, 72, blank, 80 → fill with (60 + 72 + 80) ÷ 3 = 70.67</div>
+<h2>Python code</h2><pre>import pandas as pd
+
+df = pd.DataFrame({
+    &quot;name&quot;:  [&quot;Asha&quot;, &quot;Ravi&quot;, &quot;Sara&quot;, &quot;Imran&quot;],
+    &quot;marks&quot;: [60, 72, 55, 80],
+    &quot;city&quot;:  [&quot;Pune&quot;, &quot;Delhi&quot;, &quot;Pune&quot;, &quot;Mumbai&quot;]
+})
+print(df[df[&quot;marks&quot;] &gt; 60])                # Ravi, Imran
+print(df.groupby(&quot;city&quot;)[&quot;marks&quot;].mean())    # Pune 57.5, Delhi 72, Mumbai 80
+df[&quot;marks&quot;] = df[&quot;marks&quot;].fillna(df[&quot;marks&quot;].mean())
+print(pd.get_dummies(df[&quot;city&quot;]))           # words to 0/1 columns</pre><h2>Advantages</h2><ul class=adv><li>Reads CSV and Excel files in one line.</li><li>Easy filtering, grouping and cleaning of messy data.</li><li>Works well with NumPy and scikit-learn.</li></ul><h2>Disadvantages</h2><ul class=dis><li>Uses a lot of memory on very big files.</li><li>Slower than plain NumPy for pure number crunching.</li><li>Beginners often confuse loc (by label) and iloc (by position).</li></ul>
+
+<h2>Where it is used</h2><div class="chips"><span>Data cleaning</span><span>Sales reports</span><span>ML data preparation</span></div></main>
+<footer><a href="index.html">Home</a> · <a href="numpy.html">Previous: NumPy</a> · Roll No. 55022 · November 2026</footer></body></html>
