@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear Regression made easy</title><link rel="stylesheet" href="style.css"></head><body data-d="lr" class="t1"><header><div><div class="tag">Predicts a number</div><h1>Linear Regression</h1></div></header><main>
+<h2>Introduction</h2><p>Linear Regression finds the straight line that fits your data best, so you can predict a number. Think of an auto-rickshaw: longer ride, higher fare. If we know the pattern, we can guess the fare for any distance.</p><div class="box"><b>Real-life example:</b> Fare for 1 km, 2 km and 3 km is ₹25, ₹35 and ₹50. What will a 5 km ride cost?</div>
+<h2>Algorithm (step by step)</h2><ol><li>Plot the known points (distance on x, fare on y).</li><li>Guess a line: fare = b0 + b1 × distance.</li><li>For every point find the error = actual − predicted. Square it and take the average (MSE).</li><li>Change b0 and b1 until this error is the smallest. This is called least squares.</li><li>Use the final line to predict new values.</li></ol><div class="box w"><b>Worked example</b>
+Average x = 2, average y = 36.67
+b1 = Σ(x−x̄)(y−ȳ) ÷ Σ(x−x̄)² = 25 ÷ 2 = 12.5 (₹ per km)
+b0 = 36.67 − 12.5×2 = 11.67 (starting charge)
+Fare for 5 km = 11.67 + 12.5×5 ≈ ₹74</div>
+<h2>Try it yourself</h2><div class="box" id="demo"></div><h2>Python code</h2><pre>from sklearn.linear_model import LinearRegression
+
+X = [[1], [2], [3]]      # distance in km
+y = [25, 35, 50]         # fare in rupees
+model = LinearRegression().fit(X, y)
+print(model.coef_, model.intercept_)   # slope, intercept
+print(model.predict([[5]]))            # about 74</pre><h2>Advantages</h2><ul class=adv><li>Very simple and fast.</li><li>The slope tells you exactly how much output changes for 1 unit of input.</li><li>Works even with little data.</li></ul><h2>Disadvantages</h2><ul class=dis><li>Only draws straight lines, so curves are missed.</li><li>One far-away point (outlier) can tilt the whole line.</li><li>Inputs that are strongly related to each other confuse it.</li></ul>
+
+<h2>Where it is used</h2><div class="chips"><span>House prices</span><span>Sales forecast</span><span>Fuel usage</span></div></main>
+<footer><a href="index.html">Home</a> · Roll No. 55022 · October 2026</footer><script src="demo.js"></script></body></html>

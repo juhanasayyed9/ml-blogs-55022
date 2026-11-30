@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+:root{--bg:#f5f8ff;--fg:#1d2433;--a:#2563eb;--f:system-ui,sans-serif;--card:#fff;--h:#fff}
+.t2{--bg:#fff5f9;--a:#db2777;--f:Georgia,serif}
+.t3{--bg:#f3faf4;--a:#15803d;--f:ui-monospace,Menlo,monospace}
+.t4{--bg:#fff8f1;--a:#ea580c}
+.t5{--bg:#f8f5ff;--a:#7c3aed;--f:"Trebuchet MS",sans-serif}
+.t6{--bg:#f0fbfd;--a:#0e7490;--f:Georgia,serif}
+.t7{--bg:#14161f;--fg:#e8e8f0;--card:#1f2230;--a:#fbbf24;--h:#14161f}
+.t8{--bg:#fff5f5;--a:#be123c;--f:"Trebuchet MS",sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 var(--f)}
+.t3{font-size:15px}
+main{max-width:720px;margin:auto;padding:12px 20px}
+header{padding:30px 20px;background:var(--a);color:var(--h)}
+header div{max-width:720px;margin:auto}
+.t2 header,.t6 header{text-align:center}
+.t3 header{border-radius:0 0 28px 0}
+.t5 header,.t8 header{border-radius:0 0 40px 40px}
+.t4 header{border-bottom:8px solid #222}
+h1{margin:0;font-size:2rem}
+.tag{opacity:.85;font-size:.9rem}
+h2{color:var(--a);margin-top:1.6em}
+.box{background:var(--card);border-left:5px solid var(--a);padding:12px 16px;border-radius:8px;margin:14px 0}
+.t2 .box,.t6 .box{border:2px dashed var(--a)}
+.w{white-space:pre-line}
+li{margin:6px 0}
+.adv li::marker{content:"✔ "}
+.dis li::marker{content:"✘ "}
+.chips span{display:inline-block;background:var(--a);color:var(--h);padding:3px 12px;border-radius:99px;margin:3px;font-size:.85rem}
+a{color:var(--a)}
+footer{font-size:.85rem;opacity:.7;padding:10px 20px 30px;max-width:720px;margin:auto}
+.grid a{display:block;background:var(--card);border-left:6px solid var(--c);padding:12px 16px;margin:12px 0;border-radius:8px;text-decoration:none;color:var(--fg)}
+.grid b{color:var(--c)}
+pre{background:#111827;color:#e5e7eb;padding:12px;border-radius:8px;overflow:auto;font:14px/1.5 ui-monospace,Menlo,monospace}
+input[type=range]{width:100%}
+button{background:var(--a);color:var(--h);border:0;padding:8px 14px;border-radius:8px;margin:6px 4px 0 0;font:inherit}
+select{font:inherit;margin:0 4px}
+svg{background:rgba(127,127,127,.1);border-radius:8px;margin-top:8px}
